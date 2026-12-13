@@ -1,86 +1,64 @@
-# 🫀 ECG-Simulator2
-### Simulador Educativo de Arritmias Cardíacas con IA
+# ECG Simulator: simulador de arritmias para enfermería
 
-[![Deploy](https://img.shields.io/badge/Deploy-Vercel-black.svg)](https://ecg-simulator2.vercel.app)
-[![Gemini](https://img.shields.io/badge/AI-Gemini_API-blue.svg)](https://ai.google.dev)
-[![License](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+**Simulador web para aprender a reconocer arritmias en un ECG de 12 derivaciones, con teoría, criterios y autoevaluación en el mismo lugar.**
 
-**Demo en vivo**: [ecg-simulator2.vercel.app](https://ecg-simulator2.vercel.app)
+[![Demo](https://img.shields.io/badge/Probalo-demo_online-10b981)](https://ecg-simulator2.vercel.app)
+[![CI](https://github.com/lankamar/ecg-simulator/actions/workflows/ci.yml/badge.svg)](https://github.com/lankamar/ecg-simulator/actions/workflows/ci.yml)
+[![Licencia MIT](https://img.shields.io/badge/Licencia-MIT-green.svg)](LICENSE)
 
----
+<a href="https://ecg-simulator2.vercel.app"><img src="docs/img/simulador-12-derivaciones.webp" alt="Simulador mostrando un ritmo sinusal normal en 12 derivaciones con la tira de ritmo en DII" width="800"/></a>
 
-## 📖 Historia y Contexto
+## El problema
 
-Este simulador nació de una **colaboración académica con el Licenciado Cuence**, autor de un libro especializado en electrocardiografía. La idea fue digitalizar los conceptos del libro y darle vida a través de un simulador interactivo con inteligencia artificial.
+Leer un electrocardiograma se aprende viendo muchos trazados y comparándolos con lo normal. En la formación de enfermería, ese material suele estar repartido entre libros, láminas y apuntes, y casi nunca permite medir sobre el trazado ni compararlo lado a lado con un ritmo sinusal.
 
-Es la **Generación 2** del proyecto ECG con IA:
+## Qué hace
 
-| Generación | Repo | Descripción |
-|-----------|------|-------------|
-| V1 | [ECG-Simulator](https://github.com/lankamar/ECG-Simulator) | Primer prototipo educativo |
-| V0-Beta | [ECG-Simulator-V0-Beta](https://github.com/lankamar/ECG-Simulator-V0-Beta) | Beta con IA y UX mobile |
-| **V2** ⭐ | **ECG-Simulator2** | **Colaboración Cuence + Gemini AI** |
-| V3 | [cardiac-ecg-simulator](https://github.com/lankamar/cardiac-ecg-simulator) | Motor científico Python (Hodgkin-Huxley) |
+- **29 arritmias**, filtrables entre supraventriculares y ventriculares, con buscador. Incluyen bloqueos y ritmos de la unión.
+- **ECG de 12 derivaciones** en tiempo real y **tira de ritmo en DII**, con velocidades de 0,5×, 1× y 2×.
+- **Medición sobre el trazado**, horizontal y vertical, también dentro de la lupa y de la tira de ritmo.
+- **Modo comparación** con el ritmo sinusal normal, lado a lado.
+- Para cada arritmia, pestañas de **teoría, criterios e interpretación** paso a paso, y un **cuestionario**: 90 preguntas en las fichas más 24 en el banco extendido.
+- **Seguimiento del progreso**: qué arritmias viste y cuántas respuestas acertaste. Se guarda en el navegador, sin enviar datos a ningún servidor.
 
----
+Todo el contenido clínico está escrito en la propia aplicación: no necesita conexión con un modelo de IA ni ninguna clave.
 
-## 🎯 Características
+## Cómo probarlo
 
-- **Visualización de 12 derivaciones ECG** en tiempo real
-- **Arritmias cardíacas** basadas en el libro de texto del Lic. Cuence
-- **IA explicativa integrada** vía Gemini API (explicaciones clínicas de cada arritmia)
-- **Interfaz educativa** pensada para estudiantes y profesionales de la salud
-- **Deploy en Vercel** con acceso público
+**En línea:** abrí la [demo](https://ecg-simulator2.vercel.app) y elegí una arritmia en la barra lateral.
 
----
-
-## 🚀 Ejecutar Localmente
-
-**Prerequisitos**: Node.js
+**En tu computadora**, con Node.js:
 
 ```bash
-# Instalar dependencias
 npm install
-
-# Configurar API Key en .env.local
-GEMINI_API_KEY=tu_clave_aqui
-
-# Ejecutar en desarrollo
 npm run dev
 ```
 
-Ver la app en **AI Studio**: https://ai.studio/apps/drive/19uJTQKSXJ3wRo_4j9cg_pe9j8oBIL01E
+## Historia
 
----
+El contenido clínico se basó en el libro de electrocardiografía del Licenciado Cuence, con quien se desarrolló esta versión. Este repositorio es una etapa de una línea de trabajo que se fue reconstruyendo por generaciones:
 
-## 🔬 Arritmias Soportadas
+| Generación | Repositorio | Qué aportó |
+|---|---|---|
+| V0-Beta | [ECG-Simulator-V0-Beta](https://github.com/lankamar/ECG-Simulator-V0-Beta) (archivado) | Primer prototipo con IA y diseño para celular |
+| V1 | [ecg-simulator-v1-archive](https://github.com/lankamar/ecg-simulator-v1-archive) (archivado) | Primer simulador educativo |
+| **V2** | **ecg-simulator** (este repositorio) | 12 derivaciones, medición, comparación y autoevaluación |
+| V3 | [cardiac-ecg-simulator](https://github.com/lankamar/cardiac-ecg-simulator) | Motor en Python con tres capas fisiológicas, hasta Hodgkin y Huxley |
 
-El simulador cubre las principales arritmias organizadas según la clasificación del libro del Lic. Cuence:
-- Taquicardias supraventriculares
-- Fibrilación y flutter auricular (variantes: baja, moderada, alta frecuencia)
-- Arritmias ventriculares
-- Trastornos de conducción
-- Ritmos de la unión AV
+Los prototipos anteriores quedan archivados como registro del proceso de diseño.
 
----
+## Tecnología
 
-## 🤝 Colaboración
+React 19, TypeScript, Vite y Recharts. El generador de ondas está en `services/engine.ts`, y las fichas clínicas y los cuestionarios, en `services/`. Se despliega en Vercel. El CI compila el proyecto y verifica la codificación UTF-8 en cada cambio.
 
-Este proyecto fue desarrollado en conjunto con el **Licenciado Cuence**, cuyo libro de electrocardiografía sirvió como base clínica y científica para los modelos de arritmias implementados.
+## Estado y límites
 
-Si sos estudiante o docente y querés usar este simulador en contextos educativos, el código es libre bajo licencia MIT.
+- Es un **recurso educativo**: no sirve para diagnóstico ni reemplaza la lectura supervisada de trazados reales.
+- Las ondas son sintéticas: representan los criterios de cada ritmo, no registros de pacientes.
+- Todavía no fue evaluado formalmente con estudiantes.
 
----
+## Autoría
 
-## 🔗 Proyecto Relacionado
+Marcelo Omar Lancry Kamycki (LANKAMAR), Hospital de Clínicas «José de San Martín», UBA. Contenido clínico basado en el libro del Lic. Cuence. El desarrollo se hizo con asistencia de IA.
 
-Para la versión científica con modelos Hodgkin-Huxley y 54 arritmias documentadas, ver:
-👉 [cardiac-ecg-simulator](https://github.com/lankamar/cardiac-ecg-simulator)
-
----
-
-## 👨‍💻 Autor
-
-**Lankamar** — [GitHub](https://github.com/lankamar)
-
-⭐ Si este proyecto te resulta útil, ¡dale una estrella!
+*Investigación de Marcelo, basada en evidencia y a la espera de la revisión de sus pares.*
